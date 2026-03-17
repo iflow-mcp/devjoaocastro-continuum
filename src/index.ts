@@ -1,6 +1,6 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
 import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync } from "fs";
-import type { Database } from "bun:sqlite";
+import type { Database } from "sql.js";
 import { join } from "path";
 import { randomUUID } from "crypto";
 import { loadConfig, saveConfig, HOME, type Config } from "./config.js";

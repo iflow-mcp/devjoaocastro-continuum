@@ -10,7 +10,7 @@
 import { execSync } from "child_process";
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from "fs";
 import { join, basename } from "path";
-import type { Database } from "bun:sqlite";
+import type { Database } from "sql.js";
 import { addMemory, getProjects } from "./db.js";
 import { CONFIG_DIR, loadConfig, saveConfig } from "./config.js";
 

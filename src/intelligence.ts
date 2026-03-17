@@ -9,7 +9,7 @@
  * - Decays stale memories, reinforces proven ones
  */
 
-import type { Database } from "bun:sqlite";
+import type { Database } from "sql.js";
 import {
   type FullMemory,
   getFullMemories,

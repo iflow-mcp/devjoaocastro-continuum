@@ -1,7 +1,7 @@
 import { watch, existsSync, readFileSync, writeFileSync } from "fs";
 import { join } from "path";
 import { randomUUID } from "crypto";
-import type { Database } from "bun:sqlite";
+import type { Database } from "sql.js";
 import { isGitRepo, getCurrentHash, getNewCommits } from "./git.js";
 import { extractFromCommit } from "./extractor.js";
 import { addMemory } from "./db.js";

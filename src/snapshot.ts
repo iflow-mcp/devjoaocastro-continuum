@@ -9,7 +9,7 @@
 import { spawnSync } from "child_process";
 import { writeFileSync, mkdirSync, existsSync } from "fs";
 import { join } from "path";
-import type { Database } from "bun:sqlite";
+import type { Database } from "sql.js";
 import { getContext, countMemories } from "./db.js";
 
 const SNAPSHOT_PROMPT = (project: string, memories: string[]) => `

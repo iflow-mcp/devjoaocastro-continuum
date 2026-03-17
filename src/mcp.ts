@@ -1,5 +1,5 @@
 import { randomUUID } from "crypto";
-import type { Database } from "bun:sqlite";
+import type { Database } from "sql.js";
 import { getContext, searchMemories, addMemory, getProjects, getMostRecentProject, countMemories, getAllMemories } from "./db.js";
 import { rankByRelevance } from "./search.js";
 import { getCrossProjectInsights, getDeveloperDNA, getTimeline } from "./intelligence.js";
@@ -102,7 +102,7 @@ function rpcErr(id: string | number | null, code: number, message: string) {
   return { jsonrpc: "2.0", id, error: { code, message } };
 }
 
-async function dispatch(req: JsonRpcRequest, db: Database): Promise<unknown> {
+async function dispatch(req: JsonRpcRequest, db: Database.Database): Promise<unknown> {
   const { id, method, params = {} } = req;
 
   switch (method) {
@@ -210,10 +210,10 @@ async function dispatch(req: JsonRpcRequest, db: Database): Promise<unknown> {
               ? `**Core stack** (used across projects): ${dna.techStack.join(", ")}`
               : "",
             dna.topTags.length > 0
-              ? `**Top technologies:**\n${dna.topTags.map((t) => `  ${t.tag} (${t.count}x)`).join("\n")}`
+              ? `**Top technologies:\n${dna.topTags.map((t) => `  ${t.tag} (${t.count}x)`).join("\n")}`
               : "",
             dna.patternStrength.length > 0
-              ? `**Proven patterns** (reinforced by experience):\n${dna.patternStrength.map((p) => `  ${p.pattern} (${p.reinforcements}x reinforced)`).join("\n")}`
+              ? `**Proven patterns** (reinforced by experience):\n${dna.patternStrength.map((p) => `  ${p.pattern} (${p.reinforcements}x) reinforced)`).join("\n")}`
               : "",
           ].filter(Boolean);
           return ok(id, { content: [{ type: "text", text: sections.join("\n") }] });
@@ -246,7 +246,7 @@ async function dispatch(req: JsonRpcRequest, db: Database): Promise<unknown> {
 
 // ── HTTP transport (for continuum start) ──────────────────────────────────────
 
-export function createHttpHandler(db: Database) {
+export function createHttpHandler(db: Database.Database) {
   const cors = {
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -267,7 +267,7 @@ export function createHttpHandler(db: Database) {
 
 // ── Stdio transport (for bunx continuum --mcp-only) ───────────────────────────
 
-export async function runStdioMcp(db: Database): Promise<void> {
+export async function runStdioMcp(db: Database.Database): Promise<void> {
   process.stdin.setEncoding("utf8");
   let buf = "";
 
